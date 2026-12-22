@@ -446,6 +446,41 @@ export const maintainedOpenSource: MaintainedOpenSource = {
   ],
 };
 
+export interface VideoPlatform {
+  name: string;
+  url: string;
+  format: string;
+}
+
+export interface VideoChannel {
+  name: string;
+  handle: string;
+  tagline: string;
+  summary: string;
+  viewerValue: string[];
+  topics: string[];
+  platforms: VideoPlatform[];
+}
+
+export const videoChannel: VideoChannel = {
+  name: "Mayorkingx",
+  handle: "@mayorkingx",
+  tagline: "Tech stories, with sources",
+  summary:
+    "When an AI tool breaks, gets hacked or gets hyped, I read the original reports, changelogs and code, then explain in plain English what actually happened and what you can do about it.",
+  viewerValue: [
+    "What actually happened, taken from the primary sources rather than the hype.",
+    "Something to use straight away: the fix, the setting or the tool, not just the story.",
+    "Every source linked in the description, and corrections welcome in the comments.",
+  ],
+  topics: ["AI tools and agents", "Machine learning", "Developer security", "Web3"],
+  platforms: [
+    { name: "YouTube", url: "https://www.youtube.com/@mayorkingx", format: "Explainers and Shorts" },
+    { name: "TikTok", url: "https://www.tiktok.com/@mayorkingx", format: "Short explainers" },
+    { name: "Instagram", url: "https://www.instagram.com/mayorkingx/", format: "Reels" },
+  ],
+};
+
 export const chatSuggestions = [
   "How do you keep LLM agents reliable in production?",
   "Tell me about the agent architecture you had to rebuild.",

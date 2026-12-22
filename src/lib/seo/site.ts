@@ -1,4 +1,4 @@
-import { about, personalInfo } from "@/data/portfolio";
+import { about, personalInfo, videoChannel } from "@/data/portfolio";
 
 const siteUrl = "https://emmanuelmayowasamuel.vercel.app";
 export const ogLocale = "en_US";
@@ -52,7 +52,7 @@ export const siteConfig = {
     position: "6.5244;3.3792",
     icbm: "6.5244, 3.3792",
   },
-  sameAs: [personalInfo.github, personalInfo.linkedin],
+  sameAs: [personalInfo.github, personalInfo.linkedin, ...videoChannel.platforms.map((platform) => platform.url)],
   aboutSummary: about.summary,
 } as const;
 

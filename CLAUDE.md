@@ -67,7 +67,7 @@ SEO is centralized, not scattered across sections. `src/lib/seo/site.ts` defines
 
 <important if="you are adding or editing a homepage section, or navigation between sections">
 
-`page.tsx` is intentionally compositional. Sections (`HeroSection`, `AboutSection`, `ExperienceSection`, `ProjectsSection`, `SkillsSection`, `AITwinSection`, `ContactSection`) are presentation components backed by portfolio data. `Navbar` scrolls to hash sections and tracks the active one. `SmoothScroll` installs Lenis globally and intercepts in-page hash navigation — use the existing scroll helpers rather than custom scrolling.
+`page.tsx` is intentionally compositional. Sections (`HeroSection`, `AboutSection`, `ExperienceSection`, `ProjectsSection`, `OpenSourceSection`, `VideosSection`, `SkillsSection`, `AITwinSection`, `ContactSection`) are presentation components backed by portfolio data. `Navbar` scrolls to hash sections and tracks the active one. `SmoothScroll` installs Lenis globally and intercepts in-page hash navigation — use the existing scroll helpers rather than custom scrolling.
 </important>
 
 <important if="you are writing styles, animation, or a new UI component">

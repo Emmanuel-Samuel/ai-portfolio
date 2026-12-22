@@ -5,6 +5,7 @@ import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import OpenSourceSection from "@/components/OpenSourceSection";
+import VideosSection from "@/components/VideosSection";
 import SkillsSection from "@/components/SkillsSection";
 import AITwinSection from "@/components/AITwinSection";
 import ContactSection from "@/components/ContactSection";
@@ -24,6 +25,7 @@ export default function Home() {
         <ExperienceSection />
         <ProjectsSection />
         <OpenSourceSection />
+        <VideosSection />
         <SkillsSection />
         <AITwinSection />
         <ContactSection />

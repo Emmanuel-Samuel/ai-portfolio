@@ -1,4 +1,4 @@
-import { about, experiences, maintainedOpenSource, openSourceProjects, personalInfo, projects, skillCategories, stats } from "@/data/portfolio";
+import { about, experiences, maintainedOpenSource, openSourceProjects, personalInfo, projects, skillCategories, stats, videoChannel } from "@/data/portfolio";
 
 export const CHAT_MEMORY_WINDOW = 10;
 export const CHAT_STORAGE_KEY = "emmanuel-ai-twin-chat";
@@ -134,6 +134,9 @@ const maintainedContext = `- ${maintainedOpenSource.org} (${maintainedOpenSource
   )
   .join("\n")}`;
 
+const videoContext = `- ${videoChannel.name} (${videoChannel.handle}, "${videoChannel.tagline}"): ${videoChannel.summary} Topics: ${videoChannel.topics.join(", ")}. What viewers get: ${videoChannel.viewerValue.join(" | ")}
+${videoChannel.platforms.map((platform) => `  - ${platform.name} (${platform.format}): ${platform.url}`).join("\n")}`;
+
 export const PORTFOLIO_CONTEXT = `
 Personal info:
 - Name: ${personalInfo.name}
@@ -166,10 +169,15 @@ Open source projects he founded and maintains (his own, NOT contributions to oth
 ${maintainedContext}
 When discussing these, state only the facts above, link the repo URLs, and do not add claims, metrics, users or results beyond what is written. Give the exact number of repos listed; never say "a handful" or "several".
 
+Videos he makes (his own channel, run alongside his engineering work; section link: #videos):
+${videoContext}
+When discussing the channel, state only the facts above and link the platform URLs. Never invent video titles, view counts, subscriber numbers or upload schedules.
+
 Navigation links:
 - Contact section: #contact
 - Projects section: #projects
 - Open source section: #open-source
+- Videos section: #videos
 - Resume download: ${personalInfo.resumeUrl}
 `;
 
@@ -180,6 +188,8 @@ When links would help the user, use these markdown links directly in the answer:
 - [View GitHub](${personalInfo.github})
 - [Browse Projects](#projects)
 - [Open Source Contributions](#open-source)
+- [Watch His Videos](#videos)
+${videoChannel.platforms.map((platform) => `- [${platform.name}: ${videoChannel.handle}](${platform.url})`).join("\n")}
 - [Benaiah Studio on GitHub](${maintainedOpenSource.orgUrl})
 ${maintainedOpenSource.repos.map((repo) => `- [Open ${repo.name} Repo](${repo.url})`).join("\n")}
 - [Download Resume](${personalInfo.resumeUrl})
@@ -204,6 +214,7 @@ function getAnchorLabel(href: string) {
   if (href === "#contact") return "Contact section";
   if (href === "#projects") return "Projects section";
   if (href === "#open-source") return "Open source section";
+  if (href === "#videos") return "Videos section";
 
   const project = projectAnchorMap.get(href);
   if (project) return project.title;
@@ -214,11 +225,11 @@ function getAnchorLabel(href: string) {
 function normalizeGeneratedLinks(response: string) {
   let next = response;
 
-  next = next.replace(/\[(#(?:project-[a-z0-9-]+|projects|open-source|contact))\]/gi, (_, href: string) => {
+  next = next.replace(/\[(#(?:project-[a-z0-9-]+|projects|open-source|videos|contact))\]/gi, (_, href: string) => {
     return `[${getAnchorLabel(href)}](${href})`;
   });
 
-  next = next.replace(/(View details:\s*)(#(?:project-[a-z0-9-]+|projects|open-source|contact))/gi, (_, prefix: string, href: string) => {
+  next = next.replace(/(View details:\s*)(#(?:project-[a-z0-9-]+|projects|open-source|videos|contact))/gi, (_, prefix: string, href: string) => {
     return `${prefix}[${getAnchorLabel(href)}](${href})`;
   });
 
